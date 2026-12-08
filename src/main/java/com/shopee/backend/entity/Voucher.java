@@ -1,7 +1,7 @@
 package com.shopee.backend.entity;
 
-import com.shopee.backend.entity.Enum.DiscountType;
-import com.shopee.backend.entity.Enum.VoucherType;
+import com.shopee.backend.entity.enums.DiscountType;
+import com.shopee.backend.entity.enums.VoucherType;
 import jakarta.persistence.*;
 import lombok.*;
 

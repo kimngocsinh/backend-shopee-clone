@@ -3,7 +3,7 @@ package com.shopee.backend.mapper;
 import com.shopee.backend.dto.response.AddressResponse;
 import com.shopee.backend.dto.response.UserResponse;
 import com.shopee.backend.entity.Address;
-import com.shopee.backend.entity.Enum.RoleName;
+import com.shopee.backend.entity.enums.RoleName;
 import com.shopee.backend.entity.User;
 import org.springframework.stereotype.Component;
 

@@ -1,9 +1,8 @@
 package com.shopee.backend.entity;
 
-import com.shopee.backend.entity.Enum.ProductStatus;
+import com.shopee.backend.entity.enums.ProductStatus;
 import jakarta.persistence.*;
 import lombok.*;
-import org.springframework.core.annotation.Order;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;

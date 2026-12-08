@@ -1,4 +1,4 @@
-package com.shopee.backend.entity.Enum;
+package com.shopee.backend.entity.enums;
 
 public enum PaymentMethod {
     COD,

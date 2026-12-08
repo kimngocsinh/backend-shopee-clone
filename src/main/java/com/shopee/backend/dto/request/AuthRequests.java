@@ -1,5 +1,6 @@
 package com.shopee.backend.dto.request;
 
+import com.shopee.backend.entity.enums.Gender;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
@@ -20,7 +21,7 @@ public class AuthRequests {
         private String email;
 
         @NotBlank(message = "So dien thoai khong duoc de trong")
-        @Pattern(regexp = "^[035789]\\d{8}$", message = "So dien thoai khong hop le")
+        @Pattern(regexp = "^0[35789]\\d{8}$", message = "So dien thoai khong hop le")
         private String phone;
 
         @NotBlank(message = "Mat khau khong duoc de trong")
@@ -28,14 +29,22 @@ public class AuthRequests {
         private String password;
 
         private String fullName;
+
+        private Gender gender;
     }
 
     @Data
     public static class LoginRequest {
-        @NotBlank(message = "Vui long nha ten dang nhap")
+        @NotBlank(message = "Vui long nhap ten dang nhap")
         private String login;
 
         @NotBlank(message = "Vui long nhap mat khau")
         private String password;
+    }
+
+    @Data
+    public static class RefreshTokenRequest {
+        @NotBlank
+        private String refreshToken;
     }
 }

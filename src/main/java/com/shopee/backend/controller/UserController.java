@@ -5,10 +5,12 @@ import com.shopee.backend.dto.request.UpdateAvatarRequest;
 import com.shopee.backend.dto.request.UserRequests;
 import com.shopee.backend.dto.response.AddressResponse;
 import com.shopee.backend.dto.response.UserResponse;
+import com.shopee.backend.security.UserPrincipal;
 import com.shopee.backend.service.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -23,62 +25,63 @@ public class UserController {
 
     /* -----------Ho so -----------*/
     @GetMapping("/profile/{id}")
-    public ResponseEntity<ApiResponse<UserResponse>> getProfile(@PathVariable Long id) {
-        return ResponseEntity.ok(ApiResponse.success(userService.getProfile(id)));
+    public ResponseEntity<ApiResponse<UserResponse>> getProfile(@AuthenticationPrincipal UserPrincipal principal) {
+        return ResponseEntity.ok(ApiResponse.success(userService.getProfile(principal.getId())));
     }
 
     @PutMapping("/profile/{id}")
     public ResponseEntity<ApiResponse<UserResponse>> updateProfile(
-            @PathVariable Long id, //Tam thoi de id sau se dung tai khoan login de lay id
+            @AuthenticationPrincipal UserPrincipal principal,
             @Valid @RequestBody UserRequests.UpdateProfileRequest request) {
-        return ResponseEntity.ok(ApiResponse.success(userService.updateProfile(id, request)));
+        return ResponseEntity.ok(ApiResponse.success(userService.updateProfile(principal.getId(), request)));
     }
 
     @PutMapping("/avatar/{id}")
     public ResponseEntity<ApiResponse<UserResponse>> updateAvatar(
-            @PathVariable Long id,
+            @AuthenticationPrincipal UserPrincipal principal,
             @Valid @RequestBody UpdateAvatarRequest request
             ) {
-        return ResponseEntity.ok(ApiResponse.success(userService.updateAvatar(id, request.avatarUrl())));
+        return ResponseEntity.ok(ApiResponse.success(userService.updateAvatar(principal.getId(), request.avatarUrl())));
     }
 
     /*  ------------------Địa chỉ--------------------*/
 
     @GetMapping("/addresses")
-    public ResponseEntity<ApiResponse<List<AddressResponse>>> listAddresses(@PathVariable Long id) {
-        return ResponseEntity.ok(ApiResponse.success(userService.listAddresses(id)));
+    public ResponseEntity<ApiResponse<List<AddressResponse>>> listAddresses(@AuthenticationPrincipal UserPrincipal principal) {
+        return ResponseEntity.ok(ApiResponse.success(userService.listAddresses(principal.getId())));
     }
 
     @PostMapping("/address/{id}")
     public ResponseEntity<ApiResponse<AddressResponse>> createAddress (
-            @PathVariable Long userId, // tạm thời để id vậy sau sẽ get từ security
+            @AuthenticationPrincipal UserPrincipal principal,
             @RequestBody UserRequests.AddressRequest request) {
-        return ResponseEntity.ok(ApiResponse.success(userService.createAddress(userId, request)));
+        return ResponseEntity.ok(ApiResponse.created(userService.createAddress(principal.getId(), request),
+                "Them dia chi thanh cong"));
     }
 
     @PutMapping("/{userId}/address/{addressId}")
     public ResponseEntity<ApiResponse<AddressResponse>> updateAddress (
-            @PathVariable Long userId,
+            @AuthenticationPrincipal UserPrincipal principal,
             @PathVariable Long addressId,
             @RequestBody UserRequests.AddressRequest request
             ) {
-        return ResponseEntity.ok(ApiResponse.success(userService.updateAddress(addressId, userId, request)));
+        return ResponseEntity.ok(ApiResponse.success(userService.updateAddress(addressId, principal.getId(), request)));
     }
 
     @DeleteMapping("/{userId}/address/{addressId}")
     public ResponseEntity<ApiResponse<AddressResponse>> deleteAddress (
-            @PathVariable Long userId,
+            @AuthenticationPrincipal UserPrincipal principal,
             @PathVariable Long addressId
     ) {
-        userService.deleteAddress(userId, addressId);
+        userService.deleteAddress(principal.getId(), addressId);
         return ResponseEntity.ok(ApiResponse.success(null, "Da xoa dia chi"));
     }
 
     @PutMapping("/{userId}/address/default/{addressId}")
     public ResponseEntity<ApiResponse<AddressResponse>> setDefaultAddress(
-            @PathVariable Long userId,
+            @AuthenticationPrincipal UserPrincipal principal,
             @PathVariable Long addressId
     ) {
-        return ResponseEntity.ok(ApiResponse.success(userService.setDefaultAddress(userId, addressId)));
+        return ResponseEntity.ok(ApiResponse.success(userService.setDefaultAddress(principal.getId(), addressId)));
     }
 }

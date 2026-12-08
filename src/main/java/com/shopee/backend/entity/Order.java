@@ -1,8 +1,8 @@
 package com.shopee.backend.entity;
 
-import com.shopee.backend.entity.Enum.OrderStatus;
-import com.shopee.backend.entity.Enum.PaymentMethod;
-import com.shopee.backend.entity.Enum.PaymentStatus;
+import com.shopee.backend.entity.enums.OrderStatus;
+import com.shopee.backend.entity.enums.PaymentMethod;
+import com.shopee.backend.entity.enums.PaymentStatus;
 import jakarta.persistence.*;
 import lombok.*;
 

@@ -1,7 +1,7 @@
 package com.shopee.backend.dto.response;
 
-import com.shopee.backend.entity.Enum.Gender;
-import com.shopee.backend.entity.Enum.UserStatus;
+import com.shopee.backend.entity.enums.Gender;
+import com.shopee.backend.entity.enums.UserStatus;
 import lombok.*;
 
 import java.math.BigDecimal;

@@ -1,4 +1,4 @@
-package com.shopee.backend.entity.Enum;
+package com.shopee.backend.entity.enums;
 
 /**
  * Trang thai don hang, map 1-1 voi cac tab trong "Don mua" cua Shopee.

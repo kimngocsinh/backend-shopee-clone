@@ -23,7 +23,7 @@ public class ProductOption extends BaseEntity{
     @Column(nullable = false, length = 100)
     private String name;
 
-    @Column(name = "option_value", nullable = false, length = 1000)
+    @Column(name = "option_values", nullable = false, length = 1000)
     private String values;
 
     @Builder.Default

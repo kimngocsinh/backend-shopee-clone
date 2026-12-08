@@ -1,6 +1,6 @@
 package com.shopee.backend.entity;
 
-import com.shopee.backend.entity.Enum.ShopStatus;
+import com.shopee.backend.entity.enums.ShopStatus;
 import jakarta.persistence.*;
 import lombok.*;
 

@@ -1,6 +1,6 @@
 package com.shopee.backend.security;
 
-import com.shopee.backend.entity.Enum.UserStatus;
+import com.shopee.backend.entity.enums.UserStatus;
 import com.shopee.backend.entity.User;
 import lombok.Getter;
 import org.springframework.security.core.GrantedAuthority;

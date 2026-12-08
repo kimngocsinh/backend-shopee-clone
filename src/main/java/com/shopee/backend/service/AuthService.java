@@ -1,12 +1,16 @@
 package com.shopee.backend.service;
 
-import com.shopee.backend.dto.request.AuthRequests.*;
+import com.shopee.backend.dto.request.AuthRequests.LoginRequest;
+import com.shopee.backend.dto.request.AuthRequests.RegisterRequest;
 import com.shopee.backend.dto.response.AuthResponse;
 import com.shopee.backend.dto.response.UserResponse;
-import com.shopee.backend.entity.*;
-import com.shopee.backend.entity.Enum.NotificationType;
-import com.shopee.backend.entity.Enum.RoleName;
-import com.shopee.backend.entity.Enum.UserStatus;
+import com.shopee.backend.entity.BaseEntity;
+import com.shopee.backend.entity.enums.NotificationType;
+import com.shopee.backend.entity.enums.RoleName;
+import com.shopee.backend.entity.enums.UserStatus;
+import com.shopee.backend.entity.RefreshToken;
+import com.shopee.backend.entity.User;
+import com.shopee.backend.entity.VerificationToken;
 import com.shopee.backend.exception.BusinessException;
 import com.shopee.backend.exception.ResourceNotFoundException;
 import com.shopee.backend.mapper.UserMapper;
@@ -34,7 +38,6 @@ import java.util.Set;
 public class AuthService {
 
     private final UserRepository userRepository;
-    private final CartRepository cartRepository;
     private final PasswordEncoder passwordEncoder;
     private final VerificationTokenRepository verificationTokenRepository;
     private final NotificationService notificationService;
@@ -52,7 +55,7 @@ public class AuthService {
         if (userRepository.existsByEmail(request.getEmail())) {
             throw new BusinessException("Email da duoc su dung");
         }
-        if (request.getPhone() != null && request.getPhone().isBlank() && userRepository.existsByPhone(request.getPhone())) {
+        if (request.getPhone() != null && !request.getPhone().isBlank() && userRepository.existsByPhone(request.getPhone())) {
             throw new BusinessException("So dien thoai da duoc dang ky");
         }
 
@@ -66,11 +69,10 @@ public class AuthService {
                 .password(passwordEncoder.encode(request.getPassword()))
                 .fullName(request.getFullName() != null ? request.getFullName() : request.getUsername())
                 .status(UserStatus.ACTIVE)
+                .gender(request.getGender())
                 .roles(roles)
                 .build();
         user = userRepository.save(user);
-
-        cartRepository.save(Cart.builder().user(user).build());
 
         issueOtp(user, "EMAIL_VERIFY");
 
@@ -93,9 +95,6 @@ public class AuthService {
             throw new BusinessException("Tai khoan cua ban da bi khoa", HttpStatus.FORBIDDEN);
         }
 
-        //Dam bao nguoi dung luon co gio hang
-        cartRepository.findByUserId(user.getId()).orElseGet(() -> cartRepository.save(Cart.builder().user(user).build()));
-
         return buildAuthResponse(userPrincipal, user);
     }
 
@@ -113,6 +112,11 @@ public class AuthService {
                 .build());
         log.info("OTP [{}] cho user {}: {}", purpose, user.getUsername(), otp);
         return otp;
+    }
+
+    @Transactional
+    public void logout(Long userId) {
+        refreshTokenRepository.revokeAllByUser(userId);
     }
 
     private AuthResponse buildAuthResponse(UserPrincipal principal, User user) {
@@ -134,5 +138,20 @@ public class AuthService {
                 .user(userResponse)
                 .build();
     }
+
+    @Transactional
+    public AuthResponse refresh(String refreshTokenValue) {
+        RefreshToken stored = refreshTokenRepository.findByToken(refreshTokenValue)
+                .orElseThrow(() -> new BusinessException("Refresh token khong ton tai", HttpStatus.UNAUTHORIZED));
+
+        if (!stored.isValid()) {
+            throw new BusinessException("Refresh token da het han, vui long dang nhap lai", HttpStatus.UNAUTHORIZED);
+        }
+        User user = stored.getUser();
+        stored.setRevoked(true);
+        refreshTokenRepository.save(stored);
+        return buildAuthResponse(new UserPrincipal(user), user);
+    }
+
 
 }

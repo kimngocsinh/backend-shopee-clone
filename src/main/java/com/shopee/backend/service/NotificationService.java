@@ -1,6 +1,6 @@
 package com.shopee.backend.service;
 
-import com.shopee.backend.entity.Enum.NotificationType;
+import com.shopee.backend.entity.enums.NotificationType;
 import com.shopee.backend.entity.Notification;
 import com.shopee.backend.entity.User;
 import com.shopee.backend.mapper.MiscMapper;

@@ -33,5 +33,5 @@ public class Banner extends BaseEntity{
 
     @Builder.Default
     @Column(name = "is_active")
-    private boolean isActive = true;
+    private Boolean isActive = true;
 }

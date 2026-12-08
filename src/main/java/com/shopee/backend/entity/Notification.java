@@ -1,6 +1,6 @@
 package com.shopee.backend.entity;
 
-import com.shopee.backend.entity.Enum.NotificationType;
+import com.shopee.backend.entity.enums.NotificationType;
 import jakarta.persistence.*;
 import lombok.*;
 

@@ -1,6 +1,6 @@
 package com.shopee.backend.dto.request;
 
-import com.shopee.backend.entity.Enum.Gender;
+import com.shopee.backend.entity.enums.Gender;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;

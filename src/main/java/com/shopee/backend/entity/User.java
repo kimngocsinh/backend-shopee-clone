@@ -1,8 +1,8 @@
 package com.shopee.backend.entity;
 
-import com.shopee.backend.entity.Enum.Gender;
-import com.shopee.backend.entity.Enum.RoleName;
-import com.shopee.backend.entity.Enum.UserStatus;
+import com.shopee.backend.entity.enums.Gender;
+import com.shopee.backend.entity.enums.RoleName;
+import com.shopee.backend.entity.enums.UserStatus;
 import jakarta.persistence.*;
 import lombok.*;
 

@@ -1,6 +1,6 @@
 package com.shopee.backend.security;
 
-import com.shopee.backend.entity.Enum.TokenType;
+import com.shopee.backend.entity.enums.TokenType;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
