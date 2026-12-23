@@ -11,14 +11,13 @@ import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
 
-
 @Getter
 @Setter
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
-@Table(name="users")
+@Table(name = "users")
 public class User extends BaseEntity {
     @Column(nullable = false, unique = true, length = 100)
     private String username;
@@ -64,6 +63,7 @@ public class User extends BaseEntity {
     private BigDecimal walletBalance = BigDecimal.ZERO;
 
     @Column(name = "shopee_coin")
+    @Builder.Default
     private Integer shopeeCoin = 0;
 
     @Builder.Default
